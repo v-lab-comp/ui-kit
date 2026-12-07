@@ -1,19 +1,20 @@
 /* sidebar-card: вид arena поверх corporate/components/sidebar-card.css
    (макет: Layout.dc.html, переключатель «V-LAB / Студия» и профиль в панели).
 
-   Карточка в стеклянной панели — мягкая «лунка»: прозрачный тинт контрола, радиус 16px,
+   Карточка в панели — мягкая «лунка»: прозрачный тинт контрола, радиус 12px (концентрично
+   панели: у пунктов меню тот же),
    у bordered-варианта волосок. Высота 56px вместо 64 (поля 8px вокруг слота 40px, как
    .sw в макете). Заголовок — Unbounded (марка / название рабочего пространства),
    подпись — Onest.
 
-   Свёрнутая панель arena уже колонки на два зазора (sidebar.css): карточка 64×64 corporate
-   в неё не входит — в свёрнутом виде она 48×48 (слот 40px + поля 4px). */
+   Свёрнутая: только аватар 40px по центру колонки, без плашки (48×48, поля 4px); плашка —
+   на наведении. */
 :where([data-vl-skin~='arena']) {
   .vl-sidebar-card {
     min-height: 56px;
     padding: 8px 12px 8px 8px;
     border-color: var(--stroke-soft-200);
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-8);
     background: var(--arena-control-bg);
     color: var(--text-strong-950);
     font-family: var(--font-sans);
@@ -24,9 +25,10 @@
       box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
+  /* Наведение — тихо: тинт на шаг плотнее, волосок чуть ярче (не контрастная рамка) */
   .vl-sidebar-card:hover {
     background: var(--arena-control-bg-hover);
-    border-color: var(--stroke-sub-300);
+    border-color: var(--arena-field-border-hover);
   }
 
   :where(.vl-sidebar-card)[data-unbordered]:hover {
@@ -49,6 +51,13 @@
     height: 48px;
     min-height: 48px;
     padding: 4px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  :where(.vl-sidebar-card)[data-collapsed]:hover {
+    border-color: transparent;
+    background: var(--arena-control-bg-hover);
   }
 
   .vl-sidebar-card__content {

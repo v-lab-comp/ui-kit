@@ -1,10 +1,10 @@
 /* modal: 8-битный вид поверх corporate/components/modal.css — раскладка приходит оттуда, здесь только оформление.
    Подложка — дизеринг (шахматка 4×4) вместо полупрозрачной заливки; окно — ступенчатая рамка
-   и жёсткая тень без размытия. Анимации corporate остаются, но идут «кадрами» (steps). */
+   и жёсткая тень без размытия. Анимации corporate — как есть, плавные: пошаговое появление
+   (steps) читалось как подтормаживание. */
 :where([data-vl-skin~='pixel']) {
   .vl-modal__backdrop {
     background: var(--pixel-scrim);
-    animation-timing-function: steps(4, end);
   }
 
   .vl-modal__panel {
@@ -18,7 +18,6 @@
     font-family: var(--font-sans);
     /* Рамка рисуется снаружи панели: overflow: hidden у панели собственные тени не режет */
     box-shadow: var(--pixel-frame), var(--pixel-drop-lg);
-    animation-timing-function: steps(5, end);
   }
 
   /* Цвет полосы по смыслу окна. Отдельного атрибута у Modal нет, поэтому смысл берётся из

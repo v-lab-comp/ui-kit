@@ -1,9 +1,11 @@
 /* sidebar-item: 8-битный вид поверх corporate/components/sidebar-item.css — раскладка приходит оттуда, здесь только оформление.
    Пункт навигации: hover — шахматка, активный — синий «кирпич» с объёмом и курсором ▶ слева
-   (как в меню старых RPG). Полоска-индикатор corporate у края панели скрыта: её роль
-   выполняет курсор. Слева у пункта оставлено место под курсор (30px). */
+   (как в меню старых RPG). Полоска-индикатор corporate у края панели скрыта — и у пункта,
+   и общая переезжающая (.vl-sidebar__indicator из sidebar.css corporate): её роль выполняет
+   курсор. Слева у пункта оставлено место под курсор (30px). */
 :where([data-vl-skin~='pixel']) {
-  .vl-sidebar-item__bar-slot {
+  .vl-sidebar-item__bar-slot,
+  .vl-sidebar__indicator {
     display: none;
   }
 

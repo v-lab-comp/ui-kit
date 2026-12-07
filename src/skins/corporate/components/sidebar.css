@@ -25,6 +25,8 @@
 
   /* Прокручиваемая середина (навигация) */
   .vl-sidebar-content {
+    /* Отсчёт для общего индикатора активного пункта: он прокручивается вместе с пунктами */
+    position: relative;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
@@ -34,6 +36,43 @@
     flex-direction: column;
     gap: 20px;
     box-sizing: border-box;
+  }
+
+  /* Полоска активного пункта — одна на навигацию (useActiveIndicator): плавно переезжает
+     к новому пункту, полоски самих пунктов внутри навигации скрыты (sidebar-item.css).
+     Вид и место прежние: 4×20px за 20px слева от пункта (у левого края колонки), по центру
+     его высоты. Геометрия активного пункта — в --vl-indicator-x|y|h (от padding-box
+     .vl-sidebar-content, с прокруткой). Первая расстановка и смена раскладки (сворачивание
+     колонки, догрузка шрифта) — без анимации: data-instant. */
+  .vl-sidebar__indicator {
+    position: absolute;
+    left: calc(var(--vl-indicator-x, 0px) - 20px);
+    top: calc(var(--vl-indicator-y, 0px) + (var(--vl-indicator-h, 20px) - 20px) / 2);
+    width: 4px;
+    height: 20px;
+    border-radius: 0 var(--radius-2) var(--radius-2) 0;
+    background: var(--primary-base);
+    pointer-events: none;
+    /* left/top, а не transform: в покое полоска снапится к пикселям так же, как прежняя */
+    transition:
+      left var(--motion-duration-slide) var(--motion-ease-emphasized),
+      top var(--motion-duration-slide) var(--motion-ease-emphasized),
+      opacity var(--motion-duration-fast) var(--motion-ease-standard);
+  }
+
+  .vl-sidebar__indicator:not([data-ready]),
+  .vl-sidebar__indicator[data-hidden] {
+    opacity: 0;
+  }
+
+  .vl-sidebar__indicator[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vl-sidebar__indicator {
+      transition: none;
+    }
   }
 
   :where(.vl-sidebar)[data-collapsed='true'] .vl-sidebar-content {

@@ -30,9 +30,10 @@
       box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
+  /* Наведение — тихо: волосок чуть ярче, тинт на шаг плотнее */
   .vl-app-switcher__trigger:hover {
     background: var(--arena-control-bg-hover);
-    box-shadow: inset 0 0 0 1px var(--stroke-sub-300);
+    box-shadow: inset 0 0 0 1px var(--arena-field-border-hover);
   }
 
   .vl-app-switcher__trigger[aria-expanded='true'] {

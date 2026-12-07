@@ -47,8 +47,10 @@
       var(--pixel-unit) 0 0 var(--stroke-strong-950);
   }
 
-  :where(.vl-tabs__tab)[data-active]::after {
-    content: none;
+  /* Подчёркивания нет: активную отмечает сама закладка, поэтому общий переезжающий
+     индикатор corporate (.vl-tabs__indicator) скрыт */
+  .vl-tabs__indicator {
+    display: none;
   }
 
   .vl-tabs__separator {

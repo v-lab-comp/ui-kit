@@ -153,7 +153,7 @@
   --stable-light: #b2ebdf;
   --stable-lighter: #dcf6f0;
 
-  /* Затемнение под модалкой и шторкой (плюс лёгкое размытие --arena-scrim-filter) */
+  /* Затемнение под модалкой и шторкой (без размытия — см. modal.css) */
   --overlay-overlay-gray: rgba(11, 18, 32, 0.32);
 
   /* Кромка hover-ореола у кнопок без палитры — см. halo.css */
@@ -199,12 +199,12 @@
   /* Сила свечения цвета палитры (--pal-glow в palettes.css): доля цвета в color-mix */
   --arena-glow-strength: 28%;
 
-  /* Фокус с клавиатуры: лаймовое кольцо 3px. На светлом фоне лайм почти не виден (1,3:1),
-     поэтому зазор между элементом и кольцом заливается чернилами (--arena-focus-ring):
-     чернильный контур 2px + лайм 3px, как в макете «фокус + контур». */
-  --arena-focus-color: #c6f432;
-  --arena-focus-contour: #0b1220;
-  --arena-focus-width: 3px;
+  /* Фокус с клавиатуры: тонкое кольцо 2px с зазором 2px. Лайм на светлом фоне не виден
+     (1,3:1), поэтому в светлой схеме кольцо оливковое (--primary-dark, ≈ 8:1 к белому).
+     Чернильный контур из макета («фокус + контур») убран — кольцо выглядело тяжёлым. */
+  --arena-focus-color: #3d5a00;
+  --arena-focus-contour: transparent;
+  --arena-focus-width: 2px;
   --arena-focus-offset: 2px;
 
   /* Поля ввода: фон, кольцо, внутренняя тень, неактивное поле */
@@ -219,7 +219,8 @@
   /* Прозрачные «контролы»: мягкая нейтральная кнопка, трек сегмент-контрола, кнопки
      навигации календаря; hover у ghost и иконочных кнопок */
   --arena-control-bg: rgba(11, 18, 32, 0.05);
-  --arena-control-bg-hover: rgba(11, 18, 32, 0.08);
+  /* Наведение — тихое: 6% чернил (8% на белом читались серой плашкой) */
+  --arena-control-bg-hover: rgba(11, 18, 32, 0.06);
   /* Текст на тинте лайма (подсвеченная опция, активный пункт навигации) */
   --arena-accent-text: #2c4200;
 
@@ -253,8 +254,6 @@
   --arena-rarity-collectible-text: #7a5300;
   --arena-rarity-collectible-glow: rgba(228, 174, 57, 0.38);
 
-  /* Размытие под затемнением модалки и шторки */
-  --arena-scrim-filter: blur(8px);
   /* Нажатие и наведение у заливных кнопок (не зависят от схемы) */
   --arena-press-transform: scale(0.98);
   --arena-press-filter: brightness(0.9);
@@ -409,8 +408,8 @@
   /* На тёмном фоне лайм виден сам (15,5:1 к #07090f): контур не нужен, отступ 3px */
   --arena-focus-color: #c6f432;
   --arena-focus-contour: transparent;
-  --arena-focus-width: 3px;
-  --arena-focus-offset: 3px;
+  --arena-focus-width: 2px;
+  --arena-focus-offset: 2px;
 
   --arena-field-bg: #0b0e16;
   --arena-field-border: rgba(255, 255, 255, 0.1);
@@ -487,7 +486,6 @@
     --arena-glass-regular-bg: var(--arena-glass-solid-bg);
     --arena-glass-thick-bg: var(--arena-glass-solid-bg);
     --arena-glass-well: var(--arena-field-bg);
-    --arena-scrim-filter: none;
   }
 }
 
@@ -502,6 +500,5 @@
     --arena-glass-thick-bg: var(--arena-glass-solid-bg);
     --arena-glass-thick-filter: none;
     --arena-glass-well: var(--arena-field-bg);
-    --arena-scrim-filter: none;
   }
 }

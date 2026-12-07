@@ -40,10 +40,10 @@
     bottom: 8px;
     background-color: var(--_px-seg-thumb-bg);
     box-shadow: var(--_px-seg-thumb-shadow);
-    /* Движение «по пикселям» — ступеньками, без плавности */
+    /* Ползунок едет плавно (ступеньками — читалось как подтормаживание) */
     transition:
-      left 0.16s steps(4, end),
-      width 0.16s steps(4, end),
+      left 0.16s var(--motion-ease-standard),
+      width 0.16s var(--motion-ease-standard),
       opacity 0s;
   }
 

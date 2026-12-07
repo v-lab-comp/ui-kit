@@ -62,7 +62,7 @@
     border-radius: 0;
     background: var(--bg-soft-200);
     box-shadow: var(--pixel-frame);
-    transition: background-color 0.15s steps(2, end);
+    transition: background-color 0.15s var(--motion-ease-standard);
   }
   .vl-modal-footer-slots__switch-thumb {
     top: 4px;
@@ -72,7 +72,7 @@
     border-radius: 0;
     background: var(--stroke-strong-950);
     box-shadow: none;
-    transition: transform 0.15s steps(3, end);
+    transition: transform 0.15s var(--motion-ease-standard);
   }
   .vl-modal-footer-slots__switch-input:checked + .vl-modal-footer-slots__switch-track {
     background: var(--primary-base);

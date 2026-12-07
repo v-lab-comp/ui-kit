@@ -36,6 +36,13 @@
     background: var(--primary-base);
   }
 
+  /* Внутри навигации (SidebarContent) полоску рисует общий индикатор .vl-sidebar__indicator,
+     который плавно переезжает между пунктами (sidebar.css); своя полоска — только у пункта
+     вне навигации */
+  :where(.vl-sidebar-content) :where(.vl-sidebar-item__bar-slot)[data-active] {
+    background: transparent;
+  }
+
   /* Кнопка — по Figma 3741-45019: px-12 py-8, gap-8, Label/Small (14px Medium, line-height 20, tracking -0.084px) */
   .vl-sidebar-item__item {
     display: flex;

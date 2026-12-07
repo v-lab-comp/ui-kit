@@ -2,8 +2,8 @@
  * date-input: вид arena поверх corporate/components/date-input.css — раскладка и анимация
  * появления приходят оттуда, здесь только оформление.
  *
- * - Иконка календаря (<button>) — круглая кнопка: тинт при наведении, при фокусе — тинт и лаймовый
- *   волосок внутри (кольцо фокуса рисует вся оболочка, input-field.css).
+ * - Иконка календаря (<button>) — круглая кнопка: тихий тинт при наведении, при фокусе — одно
+ *   кольцо по кругу кнопки (оболочка своего кольца в этот момент не рисует, input-field.css).
  * - Поповер календаря — плавающий слой, поэтому календарь в нём стеклянный (материал regular,
  *   блик по кромке). Сам календарь вне поповера — сплошная поверхность (calendar.css).
  */
@@ -24,10 +24,10 @@
   }
 
   .vl-date-input__calendar-btn:focus-visible {
-    outline: none;
+    outline: var(--arena-focus-outline);
+    outline-offset: calc(-1 * var(--arena-focus-width));
     color: var(--icon-strong-950);
     background-color: var(--arena-control-bg-hover);
-    box-shadow: inset 0 0 0 1.5px var(--arena-input-accent);
   }
 
   :where(.vl-date-input__calendar-btn)[data-disabled] {

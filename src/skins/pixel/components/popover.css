@@ -1,5 +1,5 @@
 /* popover: 8-битный вид поверх corporate/components/popover.css — раскладка приходит оттуда, здесь только оформление.
-   Окно-«табличка»: ступенчатая рамка и жёсткая тень, появление кадрами. Содержимое (меню,
+   Окно-«табличка»: ступенчатая рамка и жёсткая тень. Содержимое (меню,
    списки) оформляет тот, кто его кладёт; у Popover нет своих частей. */
 :where([data-vl-skin~='pixel']) {
   .vl-popover {
@@ -11,6 +11,5 @@
     font-family: var(--font-sans);
     font-size: 16px;
     box-shadow: var(--pixel-frame), var(--pixel-drop);
-    animation-timing-function: steps(3, end);
   }
 }

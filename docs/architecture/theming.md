@@ -66,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 - Контракт — публичный API: удалить / переименовать значение — breaking change; добавить — minor.
 - Цвета и размеры в CSS скина — только через семантические токены, тогда тёмная схема работает автоматически.
 - Модификаторы частей (data-атрибуты на `vl-<name>__<part>`) в контрактах пока не описаны — [`../tech-debt/contract-part-modifiers.md`](../tech-debt/contract-part-modifiers.md).
+- **Переезжающий индикатор** (`vl-sidebar__indicator` в `SidebarContent`, `vl-tabs__indicator` в списке вкладок) — один элемент на группу, геометрию активного элемента пишет хук `src/utils/useActiveIndicator.ts`: CSS-переменные `--vl-indicator-x|y|w|h` (от `offsetParent` индикатора, с прокруткой — поэтому контейнер в скине `position: relative`) и атрибуты `data-ready`, `data-hidden` (активного нет), `data-instant` (на один кадр: первая расстановка, возврат из hidden, смена раскладки — скин снимает transition). Вид, transition (`--motion-duration-slide`, `--motion-ease-emphasized`) и `prefers-reduced-motion` — в скине; скин без полоски прячет индикатор `display: none` (pixel).
 
 ## Как устроен скин
 

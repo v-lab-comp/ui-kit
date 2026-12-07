@@ -11,9 +11,6 @@
     color: var(--icon-sub-600);
     box-shadow: var(--pixel-frame), var(--pixel-bevel-panel);
   }
-  .vl-sidebar-header-card__right-button svg {
-    transition-timing-function: steps(2, end);
-  }
 
   .vl-sidebar-header-card__dropdown {
     margin-top: 12px;

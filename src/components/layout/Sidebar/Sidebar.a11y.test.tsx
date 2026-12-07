@@ -23,6 +23,20 @@ describe('Sidebar accessibility', () => {
     expect(screen.getByRole('group', { name: 'MAIN' })).toBeInTheDocument()
   })
 
+  it('content renders one shared active indicator hidden from assistive tech', () => {
+    render(
+      <SidebarContent aria-label="Main">
+        <SidebarItem active>Dashboard</SidebarItem>
+        <SidebarItem>Projects</SidebarItem>
+      </SidebarContent>
+    )
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const indicators = nav.querySelectorAll('.vl-sidebar__indicator')
+    expect(indicators).toHaveLength(1)
+    expect(indicators[0]).toHaveAttribute('aria-hidden', 'true')
+    expect(nav.lastElementChild).toBe(indicators[0])
+  })
+
   it('item with as renders the given link component with href, link props and aria-current', () => {
     const FakeLink = forwardRef<
       HTMLAnchorElement,
