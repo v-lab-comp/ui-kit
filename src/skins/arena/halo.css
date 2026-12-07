@@ -13,11 +13,8 @@
  *   - свечение — `--halo-glow-color`. corporate ставит туда `--pal-base` (непрозрачный цвет),
  *     для мягкого свечения файл кнопки arena переназначает его на `--pal-glow` (palettes.css).
  *
- * У ghost и иконочных кнопок в макете ореола нет — только тихий тинт и цвет иконки. Поэтому
- * в arena кольцо по умолчанию прозрачное (запасное значение `transparent`, а не
- * `--pal-base` / `--halo-neutral`, как в corporate): кромку 1px на наведении иконочных кнопок
- * полей, тулбаров и шапок оверлеев макет не рисует. Кольцо получают только те, кто явно задаёт
- * `--halo-ring-color` (заливные кнопки в button.css).
+ * У ghost и иконочных кнопок в макете ореола нет — только фон `--arena-control-bg-hover`;
+ * это решают файлы компонентов (`--halo-ring-color: transparent` на варианте).
  *
  * Список и вес селекторов — как в corporate/halo.css: при равном весе правило arena идёт
  * позже и побеждает. Новый элемент в списке corporate — добавить и сюда.
@@ -48,7 +45,7 @@
     .vl-app-switcher__trigger-grid
   )::after {
     box-shadow:
-      0 0 0 var(--halo-ring-size, 1px) var(--halo-ring-color, transparent),
+      0 0 0 var(--halo-ring-size, 1px) var(--halo-ring-color, var(--pal-base, var(--halo-neutral))),
       0 0 36px 0 var(--halo-glow-color, transparent);
   }
 
@@ -74,6 +71,7 @@
       .vl-table__page-btn,
       .vl-app-switcher__trigger-grid
     ):active:not(:disabled)::after {
-    box-shadow: 0 0 0 var(--halo-ring-size, 1px) var(--halo-ring-color, transparent);
+    box-shadow: 0 0 0 var(--halo-ring-size, 1px)
+      var(--halo-ring-color, var(--pal-base, var(--halo-neutral)));
   }
 }

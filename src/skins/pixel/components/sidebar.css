@@ -154,4 +154,8 @@
     outline: var(--pixel-focus-outline);
     outline-offset: 4px;
   }
+  .vl-sidebar-trigger svg,
+  .vl-sidebar-trigger__icon {
+    transition-timing-function: steps(2, end);
+  }
 }

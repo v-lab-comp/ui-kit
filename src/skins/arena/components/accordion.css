@@ -3,18 +3,14 @@
    Пункт — сплошная поверхность контента (--bg-white-0, радиус 18, волосок, мягкая глубокая тень
    --arena-shadow-surface), не стекло. Заголовок — Onest 600 15px, иконки — тихие; у раскрытого
    пункта иконка лаймовая (в светлой схеме олива), содержимое отделено волоском.
-   Заголовок занимает пункт от края до края, поэтому состояния рисует сам пункт, а не плашка
-   внутри него: наведение — волосок ярче и иконки основным цветом, фокус с клавиатуры — кольцо
-   вокруг всего пункта снаружи (outline пункта его собственный overflow: hidden не режет). */
+   Фокус — кольцо внутри пункта: снаружи его срезал бы overflow: hidden. */
 :where([data-vl-skin~='arena']) {
   .vl-accordion {
     border-color: var(--stroke-soft-200);
     border-radius: var(--radius-16);
     background: var(--bg-white-0);
     box-shadow: var(--arena-shadow-surface);
-    transition:
-      border-color var(--motion-duration-fast) var(--motion-ease-standard),
-      box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+    transition: box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -47,27 +43,19 @@
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0;
+    transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
-  /* Наведение — на весь пункт: волосок ярче, без плашки внутри карточки */
-  .vl-accordion:not([data-disabled]):has(.vl-accordion__trigger:hover) {
-    border-color: var(--arena-field-border-hover);
-  }
-
-  .vl-accordion:not([data-disabled], [data-open]):has(.vl-accordion__trigger:hover)
-    :is(.vl-accordion__left-icon, .vl-accordion__right-icon, .vl-accordion__toggle-icon) {
-    color: var(--icon-strong-950);
-  }
-
-  /* Фокус — кольцо вокруг всего пункта, по его скруглению */
-  .vl-accordion:has(.vl-accordion__trigger:focus-visible) {
-    outline: var(--arena-focus-outline);
-    outline-offset: var(--arena-focus-offset);
-    box-shadow: var(--arena-shadow-surface), var(--arena-focus-ring);
+  .vl-accordion:not([data-disabled]) .vl-accordion__trigger:hover {
+    background-color: var(--arena-control-bg);
   }
 
   .vl-accordion__trigger:focus-visible {
-    outline: none;
+    outline: var(--arena-focus-outline);
+    outline-offset: calc(-1 * var(--arena-focus-width));
+    /* Кольцо внутри: в светлой схеме чернильный контур — с внутренней стороны лайма */
+    box-shadow: inset 0 0 0 calc(var(--arena-focus-width) + var(--arena-focus-offset))
+      var(--arena-focus-contour);
   }
 
   .vl-accordion__left-icon,

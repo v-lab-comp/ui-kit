@@ -209,6 +209,11 @@
     box-shadow: var(--pixel-frame), var(--pixel-drop);
   }
 
+  /* Появление рывками, по кадрам (сама анимация — corporate) */
+  .vl-select-input__dropdown[data-placement] {
+    animation-timing-function: steps(3, end);
+  }
+
   /* Поле поиска в панели — с боковыми отступами (у панели их нет, чтобы подсветка опций шла
      во всю ширину) */
   .vl-select-input__dropdown-search-field {

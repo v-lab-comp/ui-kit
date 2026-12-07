@@ -128,39 +128,15 @@
 
   /* ── Фокус с клавиатуры: лаймовое кольцо arena вокруг всей оболочки ───────
      Текстовые поля получают :focus-visible и при клике — это штатное поведение браузера
-     (в макете «Фокус» кольцо есть у поля, в которое печатают). Маленькие кнопки внутри поля
-     (глаз пароля, календарь, очистка, «Копировать», кнопки тулбара редактора, «убрать» у тега)
-     рисуют своё кольцо сами — у оболочки второго кольца вокруг нет, только подсветка поля. */
+     (в макете «Фокус» кольцо есть у поля, в которое печатают). */
 
-  .vl-input-field__wrapper:has(
-      :focus-visible:where(
-        :not(
-          .vl-password-input__eye-btn,
-          .vl-date-input__calendar-btn,
-          .vl-select-input__clear-btn,
-          .vl-share-link-input__copy-button,
-          .vl-rich-input__tool-button,
-          .vl-tag__dismiss
-        )
-      )
-    ):not([data-disabled]) {
+  .vl-input-field__wrapper:has(:focus-visible):not([data-disabled]) {
     outline: var(--arena-focus-outline);
     outline-offset: var(--arena-focus-offset);
     box-shadow: var(--_arena-field-inset), var(--arena-focus-ring);
   }
 
-  .vl-input-field__wrapper[data-error]:has(
-      :focus-visible:where(
-        :not(
-          .vl-password-input__eye-btn,
-          .vl-date-input__calendar-btn,
-          .vl-select-input__clear-btn,
-          .vl-share-link-input__copy-button,
-          .vl-rich-input__tool-button,
-          .vl-tag__dismiss
-        )
-      )
-    ):not([data-disabled]) {
+  .vl-input-field__wrapper[data-error]:has(:focus-visible):not([data-disabled]) {
     box-shadow:
       var(--_arena-field-inset),
       inset 0 0 0 0.5px var(--arena-input-error),

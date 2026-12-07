@@ -53,10 +53,10 @@
   }
 
   .vl-select-input__clear-btn:focus-visible {
-    outline: var(--arena-focus-outline);
-    outline-offset: calc(-1 * var(--arena-focus-width));
+    outline: none;
     color: var(--icon-strong-950);
     background-color: var(--arena-control-bg-hover);
+    box-shadow: inset 0 0 0 1.5px var(--arena-input-accent);
   }
 
   .vl-select-input__clear-btn:disabled {
@@ -343,12 +343,19 @@
       color var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
-  /* Подсвеченная (мышь или стрелки) — тихий нейтральный тинт; скругление 12 концентрично панели
-     (18 − поле 6). Лаймовая плашка в светлой схеме читалась тяжёлым блоком — лайм остаётся
-     только у выбранной опции (текст акцентом) */
-  .vl-select-input__option:hover,
-  .vl-select-input__option[data-highlighted] {
+  .vl-select-input__option:hover {
     background-color: var(--arena-control-bg-hover);
+  }
+
+  /* Подсвеченная (мышь или стрелки) — лаймовый тинт, текст акцентом, блик сверху */
+  .vl-select-input__option[data-highlighted] {
+    background-color: var(--primary-alpha-16);
+    color: var(--arena-accent-text);
+    box-shadow: var(--arena-glass-highlight);
+  }
+
+  .vl-select-input__option[data-highlighted] .vl-select-input__option-primary {
+    color: inherit;
   }
 
   .vl-select-input__option[data-placeholder] {
@@ -357,11 +364,6 @@
 
   .vl-select-input__option[data-selected] {
     font-weight: 600;
-  }
-
-  /* Выбранное значение — текст акцентом (у пустого значения выбран плейсхолдер — он тихий) */
-  .vl-select-input__option[data-selected]:not([data-placeholder]) {
-    color: var(--arena-accent-text);
   }
 
   .vl-select-input__option-primary {

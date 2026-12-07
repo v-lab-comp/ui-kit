@@ -105,25 +105,4 @@ describe('Tabs (APG)', () => {
     expect(tabRef.current).toBe(screen.getByRole('tab'))
     expect(panelRef.current).toBe(screen.getByRole('tabpanel'))
   })
-
-  it('общий индикатор — скрытый от AT элемент списка, не вкладка и не tab stop', async () => {
-    const user = userEvent.setup()
-    render(
-      <Tabs defaultValue="a" aria-label="Разделы">
-        <Tabs.Tab value="a">A</Tabs.Tab>
-        <Tabs.Tab value="b">B</Tabs.Tab>
-      </Tabs>
-    )
-    const indicator = screen.getByRole('tablist').querySelector('.vl-tabs__indicator')
-    expect(indicator).toHaveAttribute('aria-hidden', 'true')
-    expect(indicator).not.toHaveAttribute('tabindex')
-    expect(screen.getAllByRole('tab')).toHaveLength(2)
-
-    await user.click(screen.getByRole('tab', { name: 'A' }))
-    await user.keyboard('{ArrowRight}')
-    expect(screen.getByRole('tab', { name: 'B' })).toHaveFocus()
-    await user.keyboard('{ArrowRight}')
-    // Индикатор не участвует в навигации: с последней вкладки — снова на первую
-    expect(screen.getByRole('tab', { name: 'A' })).toHaveFocus()
-  })
 })

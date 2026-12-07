@@ -67,7 +67,6 @@
 
   /* Перетаскиваемая шапка без сортировки фокусируется сама (tabIndex) */
   :where(.vl-table__th)[data-reorderable]:focus-visible {
-    border-radius: var(--radius-6);
     outline: var(--arena-focus-outline);
     outline-offset: calc(-1 * (var(--arena-focus-width) + var(--arena-focus-offset)));
     box-shadow: inset 0 0 0 var(--arena-focus-offset) var(--arena-focus-contour);
@@ -83,23 +82,14 @@
       color var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
-  /* Наведение — подпись и стрелка в полную силу, без плашки: кнопка занимает всю ячейку шапки,
-     а у первой и последней колонки угол ячейки — скругление таблицы */
   .vl-table__sort-btn:hover {
-    background-color: transparent;
+    background-color: var(--arena-control-bg);
     color: var(--text-strong-950);
   }
 
-  .vl-table__sort-btn:hover .vl-table__sort-icon:not([data-active]) {
-    color: var(--icon-sub-600);
-  }
-
-  /* Фокус — кольцо внутри ячейки (снаружи его режет overflow таблицы) со своим скруглением,
-     отступ 4px от краёв ячейки: не упирается в угол таблицы */
   .vl-table__sort-btn:focus-visible {
     outline: var(--arena-focus-outline);
     outline-offset: calc(-1 * (var(--arena-focus-width) + var(--arena-focus-offset)));
-    border-radius: var(--radius-6);
     box-shadow: inset 0 0 0 var(--arena-focus-offset) var(--arena-focus-contour);
   }
 
@@ -149,46 +139,6 @@
   :where(.vl-table__tr)[data-clickable]:hover
     :where(.vl-table__th, .vl-table__td)[data-sticky-left] {
     background-color: var(--_arena-table-hover-bg);
-  }
-
-  /* Фокус строки с клавиатуры — кольцо по внутренней кромке строки (снаружи его режет overflow
-     таблицы). outline у <tr> не скругляется и не сдвигается внутрь, поэтому кольцо собрано из
-     внутренних теней ячеек; у нижней строки крайние ячейки повторяют скругление таблицы
-     (радиус панели минус её волосок) — кольцо идёт по углу, а не срезается им. */
-  :where(.vl-table__tr)[data-clickable]:focus-visible {
-    outline: none;
-  }
-
-  :where(.vl-table__tr)[data-clickable]:focus-visible > * {
-    box-shadow:
-      inset 0 var(--arena-focus-width) 0 var(--arena-focus-color),
-      inset 0 calc(-1 * var(--arena-focus-width)) 0 var(--arena-focus-color);
-  }
-
-  :where(.vl-table__tr)[data-clickable]:focus-visible > :first-child {
-    box-shadow:
-      inset var(--arena-focus-width) 0 0 var(--arena-focus-color),
-      inset 0 var(--arena-focus-width) 0 var(--arena-focus-color),
-      inset 0 calc(-1 * var(--arena-focus-width)) 0 var(--arena-focus-color);
-  }
-
-  :where(.vl-table__tr)[data-clickable]:focus-visible > :last-child {
-    box-shadow:
-      inset calc(-1 * var(--arena-focus-width)) 0 0 var(--arena-focus-color),
-      inset 0 var(--arena-focus-width) 0 var(--arena-focus-color),
-      inset 0 calc(-1 * var(--arena-focus-width)) 0 var(--arena-focus-color);
-  }
-
-  :where(.vl-table__tr)[data-clickable]:focus-visible > :first-child:last-child {
-    box-shadow: inset 0 0 0 var(--arena-focus-width) var(--arena-focus-color);
-  }
-
-  :where(.vl-table__tr)[data-clickable]:last-child > :first-child {
-    border-bottom-left-radius: calc(var(--radius-20) - 1px);
-  }
-
-  :where(.vl-table__tr)[data-clickable]:last-child > :last-child {
-    border-bottom-right-radius: calc(var(--radius-20) - 1px);
   }
 
   /* Выбранная строка — лаймовый тинт (как в макете), полоса 3px у первой ячейки.

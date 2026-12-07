@@ -1,14 +1,9 @@
 import { defineContract } from '../contract'
 
-/**
- * Корень рендерит data-collapsed="true" | "false" (исторически), поэтому вне states.
- * Часть indicator — общий индикатор активного пункта внутри `SidebarContent` (`useActiveIndicator`):
- * CSS-переменные `--vl-indicator-x|y|w|h`, атрибуты data-ready / data-hidden / data-instant.
- */
+/** Корень рендерит data-collapsed="true" | "false" (исторически), поэтому вне states. */
 export const sidebarContract = defineContract({
   name: 'sidebar',
   attributes: {},
-  parts: ['indicator'],
 })
 
 export const sidebarContentContract = defineContract({

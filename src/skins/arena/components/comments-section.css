@@ -103,7 +103,8 @@
   /* Карточка фокусируется программно (навигация по ленте стрелками) */
   .vl-comments-section__comment-card:focus-visible {
     outline: var(--arena-focus-outline);
-    outline-offset: calc(-1 * var(--arena-focus-width));
+    outline-offset: calc(-1 * (var(--arena-focus-width) + var(--arena-focus-offset)));
+    box-shadow: inset 0 0 0 var(--arena-focus-offset) var(--arena-focus-contour);
   }
 
   .vl-comments-section__avatar-slot {
@@ -196,6 +197,7 @@
   .vl-comments-section__menu-trigger[aria-expanded='true'] {
     background: var(--arena-control-bg-hover);
     color: var(--text-strong-950);
+    box-shadow: inset 0 0 0 1px var(--stroke-soft-200);
   }
 
   .vl-comments-section__menu-trigger:disabled {
@@ -235,17 +237,16 @@
     color: var(--icon-sub-600);
   }
 
-  /* Наведение и активный пункт — тихий нейтральный тинт, текст и иконка основным цветом
-     (лаймовая плашка в светлой схеме читалась тяжёлым блоком) */
   .vl-comments-section__menu-item:hover,
   .vl-comments-section__menu-item[data-active] {
-    background: var(--arena-control-bg-hover);
-    color: var(--text-strong-950);
+    background: var(--primary-alpha-10);
+    color: var(--arena-accent-text);
+    box-shadow: inset 0 0 0 1px var(--primary-alpha-16);
   }
 
   .vl-comments-section__menu-item:hover svg,
   .vl-comments-section__menu-item[data-active] svg {
-    color: var(--icon-strong-950);
+    color: inherit;
   }
 
   :where(.vl-comments-section__menu-item)[data-danger],
@@ -255,19 +256,15 @@
 
   :where(.vl-comments-section__menu-item)[data-danger]:hover,
   :where(.vl-comments-section__menu-item)[data-danger][data-active] {
-    background: color-mix(in srgb, var(--error-base) 8%, transparent);
+    background: var(--error-lighter);
     color: var(--error-dark);
+    box-shadow: inset 0 0 0 1px var(--error-light);
   }
 
-  :where(.vl-comments-section__menu-item)[data-danger]:is(:hover, [data-active]) svg {
-    color: var(--error-dark);
-  }
-
-  /* Фокус двигается по пунктам (roving tabindex): кольцо по внутренней кромке пункта, с его же
-     скруглением — снаружи его срезал бы прокручиваемый список */
+  /* Фокус двигается по пунктам (roving tabindex) — подсветка data-active, кольцо внутри */
   .vl-comments-section__menu-item:focus-visible {
     outline: var(--arena-focus-outline);
-    outline-offset: calc(-1 * var(--arena-focus-width));
+    outline-offset: calc(-1 * (var(--arena-focus-width) + var(--arena-focus-offset)));
   }
 
   @media (prefers-reduced-motion: reduce) {

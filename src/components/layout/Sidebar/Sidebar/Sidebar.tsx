@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useId, useRef, useState } from 'react'
+import { forwardRef, useCallback, useId, useState } from 'react'
 import clsx from 'clsx'
 import { RiArrowLeftSLine } from '@remixicon/react'
 import { contractAttrs, contractPart } from '@/theme/contract'
@@ -10,9 +10,6 @@ import {
   sidebarSectionContract,
   sidebarTriggerContract,
 } from '@/theme/contracts/sidebar'
-import { sidebarItemContract } from '@/theme/contracts/sidebar-item'
-import { useActiveIndicator } from '@/utils/useActiveIndicator'
-import { useMergeRefs } from '@/utils/useMergeRefs'
 import { SidebarContext, useSidebar } from '../SidebarContext'
 import type {
   SidebarContentProps,
@@ -114,35 +111,16 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(
   }
 )
 
-const ACTIVE_ITEM_SELECTOR = `.${contractPart(sidebarItemContract, 'item')}[data-active]`
-
 /**
  * Прокручиваемая область навигации (между header и footer) — landmark `<nav>`.
  * Имя landmark задаётся через `aria-label` / `aria-labelledby`, если навигаций на странице несколько.
- * Последним ребёнком рендерит общий индикатор активного пункта (`vl-sidebar__indicator`).
  */
 export const SidebarContent = forwardRef<HTMLElement, SidebarContentProps>(
-  ({ className, children, ...props }, ref) => {
-    const contentRef = useRef<HTMLElement>(null)
-    const indicatorRef = useRef<HTMLSpanElement>(null)
-    const mergedRef = useMergeRefs([contentRef, ref])
-    // Один индикатор на всю навигацию: скин может перевозить его между пунктами
-    useActiveIndicator({
-      containerRef: contentRef,
-      indicatorRef,
-      activeSelector: ACTIVE_ITEM_SELECTOR,
-    })
-    return (
-      <nav ref={mergedRef} className={clsx(sidebarContentContract.className, className)} {...props}>
-        {children}
-        <span
-          ref={indicatorRef}
-          aria-hidden="true"
-          className={contractPart(sidebarContract, 'indicator')}
-        />
-      </nav>
-    )
-  }
+  ({ className, children, ...props }, ref) => (
+    <nav ref={ref} className={clsx(sidebarContentContract.className, className)} {...props}>
+      {children}
+    </nav>
+  )
 )
 
 /** Секция навигации с опциональным заголовком: `role="group"`, имя группы — её заголовок. */

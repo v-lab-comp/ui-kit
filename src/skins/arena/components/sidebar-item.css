@@ -1,19 +1,17 @@
 /* sidebar-item: вид arena поверх corporate/components/sidebar-item.css
    (макет: Layout.dc.html, пункты «Главная», «Проекты»…).
 
-   Пункт — плашка 40px (corporate 36) с радиусом 12px, концентрично панели (поля 12px):
-   текст Onest 15px, иконка цвета подписи-вторички.
+   Пункт — пилюля 40px (corporate 36): текст Onest 15px, иконка цвета подписи-вторички.
    Наведение — прозрачный тинт контрола. Активный — лаймовый тинт с волоском и бликом,
    светлый лаймовый текст и иконка (--arena-accent-text), а полоска-индикатор corporate
-   переезжает внутрь плашки: 3×16px у левого края со свечением (в макете — .it.on::before).
-   В свёрнутой колонке полоска — на её левом краю, как у corporate.
+   переезжает внутрь пилюли: 3×16px у левого края со свечением (в макете — .it.on::before).
    В светлой схеме полоска — олива (--primary-dark): лайм на светлом тинте не виден. */
 :where([data-vl-skin~='arena']) {
   .vl-sidebar-item {
     min-height: 40px;
   }
 
-  /* Полоска активного пункта — внутри плашки, по центру высоты */
+  /* Полоска активного пункта — внутри пилюли, по центру высоты */
   .vl-sidebar-item__bar-slot {
     left: 7px;
     top: 12px;
@@ -27,24 +25,15 @@
     box-shadow: 0 0 10px color-mix(in srgb, var(--primary-base) 70%, transparent);
   }
 
-  /* Внутри навигации (SidebarContent) полоску рисует общий индикатор .vl-sidebar__indicator,
-     который переезжает между пунктами (sidebar.css); полоска пункта остаётся только у
-     одиночного пункта вне навигации */
-  :where(.vl-sidebar-content) :where(.vl-sidebar-item__bar-slot)[data-active] {
-    background: transparent;
-    box-shadow: none;
-  }
-
   :where(.vl-sidebar-item)[data-collapsed] .vl-sidebar-item__bar-slot {
-    left: -20px;
-    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+    left: 4px;
   }
 
   .vl-sidebar-item__item {
     min-height: 40px;
     padding: 10px 12px 10px 18px;
     gap: 12px;
-    border-radius: var(--radius-8);
+    border-radius: var(--radius-full);
     background: transparent;
     color: var(--text-sub-600);
     font-family: var(--font-sans);
@@ -108,7 +97,7 @@
     color: var(--arena-accent-text);
   }
 
-  /* Свёрнутая колонка: плашка 40×40 с тем же радиусом 12px, только иконка */
+  /* Свёрнутая панель: квадратная пилюля 40×40, только иконка */
   :where(.vl-sidebar-item__item)[data-collapsed] {
     padding: 10px;
   }

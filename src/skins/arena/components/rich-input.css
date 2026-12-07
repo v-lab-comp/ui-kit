@@ -47,12 +47,11 @@
     transform: var(--arena-press-transform);
   }
 
-  /* Фокус — кольцо по скруглению самой кнопки, внутри неё (оболочка своего кольца в этот момент
-     не рисует — input-field.css) */
+  /* Кольцо фокуса рисует вся оболочка (input-field.css); на кнопке — лаймовый волосок внутри */
   .vl-rich-input__tool-button:focus-visible {
-    outline: var(--arena-focus-outline);
-    outline-offset: calc(-1 * var(--arena-focus-width));
+    outline: none;
     background: var(--arena-control-bg-hover);
+    box-shadow: inset 0 0 0 1.5px var(--arena-input-accent);
   }
 
   :where(.vl-rich-input__tool-button)[data-on] {

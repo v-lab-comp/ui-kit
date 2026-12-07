@@ -7,7 +7,6 @@ import {
   useId,
   useLayoutEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react'
 import clsx from 'clsx'
@@ -19,7 +18,6 @@ import { tabsContract } from '@/theme/contracts/tabs'
 import { ROVING_ITEM_ATTR, useRovingTabStop } from '@/components/ToggleButton/useRovingTabStop'
 import { useControllableState } from '@/utils/useControllableState'
 import { useMergeRefs } from '@/utils/useMergeRefs'
-import { useActiveIndicator } from '@/utils/useActiveIndicator'
 
 export type { TabsContextValue } from './TabsContext'
 
@@ -102,8 +100,6 @@ function TabsRoot({
 
 export type TabsListProps = HTMLAttributes<HTMLDivElement>
 
-const ACTIVE_TAB_SELECTOR = '[role="tab"][aria-selected="true"]'
-
 /**
  * Список вкладок (`role="tablist"`) — APG Tabs: один tab stop на активной вкладке,
  * ←/→ и Home/End переводят фокус и сразу активируют вкладку (automatic activation).
@@ -122,12 +118,6 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
     },
   })
   const mergedRef = useMergeRefs([roving.containerRef, ref])
-  const indicatorRef = useRef<HTMLSpanElement>(null)
-  useActiveIndicator({
-    containerRef: roving.containerRef,
-    indicatorRef,
-    activeSelector: ACTIVE_TAB_SELECTOR,
-  })
 
   return (
     <div className={tabsContract.className}>
@@ -148,13 +138,6 @@ const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsList(
             {...props}
           >
             {children}
-            {/* Общий индикатор активной вкладки — не CompositeItem и без data-roving-item,
-                поэтому в навигацию стрелками не попадает */}
-            <span
-              ref={indicatorRef}
-              aria-hidden="true"
-              className={contractPart(tabsContract, 'indicator')}
-            />
           </div>
         )}
       />

@@ -6,8 +6,6 @@
   }
 
   .vl-tabs__list {
-    /* Отсчёт для общего индикатора активной вкладки (.vl-tabs__indicator) */
-    position: relative;
     display: flex;
     align-items: center;
     gap: 40px;
@@ -41,41 +39,15 @@
     color: var(--text-strong-950);
   }
 
-  /* Подчёркивание активной вкладки — одно на список (useActiveIndicator): плавно переезжает
-     к новой вкладке и меняет ширину. Вид и место прежние: 2px на 10px ниже вкладки, во всю
-     её ширину. Геометрия активной вкладки — в --vl-indicator-x|y|w|h. Первая расстановка и
-     смена раскладки (догрузка шрифта, ресайз) — без анимации: data-instant. */
-  .vl-tabs__indicator {
+  :where(.vl-tabs__tab)[data-active]::after {
+    content: '';
     position: absolute;
-    left: var(--vl-indicator-x, 0px);
-    top: calc(var(--vl-indicator-y, 0px) + var(--vl-indicator-h, 0px) + 8px);
-    width: var(--vl-indicator-w, 0px);
+    left: 0;
+    right: 0;
+    bottom: -10px;
     height: 2px;
     background-color: var(--primary-base);
     border-radius: 1px;
-    pointer-events: none;
-    /* left/top, а не transform: в покое край полосы снапится к пикселям так же, как у
-       прежнего ::after на дробной ширине вкладки */
-    transition:
-      left var(--motion-duration-slide) var(--motion-ease-emphasized),
-      top var(--motion-duration-slide) var(--motion-ease-emphasized),
-      width var(--motion-duration-slide) var(--motion-ease-emphasized),
-      opacity var(--motion-duration-fast) var(--motion-ease-standard);
-  }
-
-  .vl-tabs__indicator:not([data-ready]),
-  .vl-tabs__indicator[data-hidden] {
-    opacity: 0;
-  }
-
-  .vl-tabs__indicator[data-instant] {
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .vl-tabs__indicator {
-      transition: none;
-    }
   }
 
   .vl-tabs__separator {

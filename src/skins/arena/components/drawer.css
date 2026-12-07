@@ -1,22 +1,22 @@
 /* drawer: вид arena поверх corporate/components/drawer.css — раскладка и выезд приходят оттуда.
-   Макет: Overlays.dc.html, «Drawer» — панель над затемнённым контентом, скругление только
-   с внутренней стороны (20px), блик по кромке.
-
-   Без backdrop-filter — ни у затемнения, ни у панели: размытие под выезжающей панелью и под
-   проявляющимся затемнением пересчитывается каждый кадр и роняло выезд до ~15 кадров/с.
-   Панель — сплошной материал стекла (--arena-glass-solid-bg), вид стекла держат блик
-   по кромке, верхний блик и глубокая тень.
+   Макет: Overlays.dc.html, «Drawer» — толстое стекло над затемнённым размытым контентом,
+   скругление только с внутренней стороны (20px), блик по кромке.
 
    Тайминги выезда (--drawer-animation-duration, transitionend) не трогаются — на них
-   завязан JS. */
+   завязан JS. Без backdrop-filter / при prefers-reduced-transparency стекло становится
+   сплошным само (tokens.css). */
 :where([data-vl-skin~='arena']) {
   .vl-drawer__backdrop {
     background: var(--overlay-bg);
+    -webkit-backdrop-filter: var(--arena-scrim-filter);
+    backdrop-filter: var(--arena-scrim-filter);
   }
 
   .vl-drawer__panel {
     isolation: isolate;
-    background: var(--arena-glass-solid-bg);
+    background: var(--arena-glass-thick-bg);
+    -webkit-backdrop-filter: var(--arena-glass-thick-filter);
+    backdrop-filter: var(--arena-glass-thick-filter);
     box-shadow: var(--arena-glass-shadow);
     color: var(--text-strong-950);
     font-family: var(--font-sans);

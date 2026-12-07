@@ -15,4 +15,9 @@
   :where(.vl-date-input__calendar-btn)[data-disabled] {
     color: var(--icon-disabled-300);
   }
+
+  /* Появление календаря — рывками, по кадрам, как в старых играх (сама анимация — corporate) */
+  .vl-date-input__popover {
+    animation-timing-function: steps(3, end);
+  }
 }

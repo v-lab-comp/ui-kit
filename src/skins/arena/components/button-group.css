@@ -3,10 +3,7 @@
 
    Группа — одна пилюля: приподнятый лоток --bg-soft-200 с волоском и бликом по верхней кромке.
    Кнопки внутри теряют свои рамки (кроме filled), между ними — волосок; крайние кнопки
-   повторяют скругление пилюли. Наведённая или сфокусированная кнопка становится пилюлей внутри
-   лотка (как плашка SegmentedControl и включённая кнопка ToggleGroup): тихий тинт, основной
-   текст, волоски по её краям гаснут — прямоугольник с прямыми углами внутри пилюли не рисуется,
-   кольцо фокуса обнимает пилюлю. */
+   повторяют скругление пилюли. Наведение и нажатие — тинт и сжатие самой кнопки (button.css). */
 :where([data-vl-skin~='arena']) {
   .vl-button-group {
     border-radius: var(--radius-full);
@@ -46,31 +43,6 @@
     > .vl-button:not([data-variant='filled'])
     + .vl-button:not([data-variant='filled']) {
     --_ar-btn-shadow: inset 1px 0 0 var(--stroke-soft-200);
-  }
-
-  /* Наведение и фокус — пилюля во всю высоту лотка: концентрична ему у краёв */
-  .vl-button-group
-    > .vl-button:not([data-variant='filled']):is(:hover:not(:disabled), :focus-visible) {
-    --btn-radius: var(--radius-full);
-    --_ar-btn-shadow: 0 0 transparent;
-  }
-
-  /* Нейтральные — тихий тинт на сером лотке (цветные палитры оставляют свой тинт button.css) */
-  .vl-button-group
-    > .vl-button[data-color='neutral']:not([data-variant='filled']):hover:not(:disabled) {
-    background-color: var(--arena-control-bg);
-  }
-
-  .vl-button-group
-    > .vl-button[data-color='neutral']:not([data-variant='filled']):active:not(:disabled) {
-    background-color: var(--arena-control-bg-hover);
-  }
-
-  /* Волосок справа от пилюли тоже гаснет: у пилюли нет прямых соседей */
-  .vl-button-group
-    > .vl-button:not([data-variant='filled']):is(:hover:not(:disabled), :focus-visible)
-    + .vl-button:not([data-variant='filled']) {
-    --_ar-btn-shadow: 0 0 transparent;
   }
 
   .vl-button-group > .vl-button:disabled {

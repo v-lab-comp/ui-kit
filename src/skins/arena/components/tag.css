@@ -191,9 +191,8 @@
     border-radius: var(--radius-full);
   }
 
-  /* Наведение — тихий тинт текущего цвета внутри видимого круга 16px */
   .vl-tag__dismiss:hover {
-    --_tag-dismiss-bg: color-mix(in srgb, currentColor 12%, transparent);
+    --_tag-dismiss-bg: color-mix(in srgb, currentColor 16%, transparent);
   }
 
   /* Ореол у «убрать» в арене не нужен — хватает подложки */
@@ -201,9 +200,8 @@
     content: none;
   }
 
-  /* Кольцо обнимает видимый круг 16px (кнопка 24×24 с полями 4px) и не задевает кромку тега */
   .vl-tag__dismiss:focus-visible {
     outline: var(--arena-focus-outline);
-    outline-offset: -4px;
+    outline-offset: -2px;
   }
 }
